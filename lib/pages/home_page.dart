@@ -38,54 +38,62 @@ class HomePage extends ConsumerWidget {
           ),
         ],
       ),
-      body: ListView.builder(
-        physics: const AlwaysScrollableScrollPhysics(
-          parent: BouncingScrollPhysics(),
-        ),
-        primary: true,
-        padding: const EdgeInsets.all(16),
-        itemCount: 30,
-        itemBuilder: (context, index) {
-          if (index == 0) {
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    '欢迎回来！',
-                    style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 16),
-                  const Text('Access Token 剩余有效时间：'),
-                  const SizedBox(height: 8),
-                  SelectableText(
-                    countdown,
-                    style: const TextStyle(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.blue,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  SelectableText(
-                    'Access Token：${authState?.token ?? ""}',
-                    style: const TextStyle(fontSize: 12),
-                  ),
-                  const Divider(height: 32),
-                ],
-              ),
-            );
-          }
-
-          return Card(
-            child: ListTile(
-              leading: CircleAvatar(child: Text('$index')),
-              title: Text('列表项目 $index'),
-              subtitle: const Text('用于测试平滑滚动'),
+      body: Center(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: 600),
+          child: ListView.builder(
+            physics: const AlwaysScrollableScrollPhysics(
+              parent: BouncingScrollPhysics(),
             ),
-          );
-        },
+            primary: true,
+            padding: const EdgeInsets.all(16),
+            itemCount: 30,
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 24),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        '欢迎回来！',
+                        style: TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      const Text('Access Token 剩余有效时间：'),
+                      const SizedBox(height: 8),
+                      SelectableText(
+                        countdown,
+                        style: const TextStyle(
+                          fontSize: 32,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.blue,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      SelectableText(
+                        'Access Token：${authState?.token ?? ""}',
+                        style: const TextStyle(fontSize: 12),
+                      ),
+                      const Divider(height: 32),
+                    ],
+                  ),
+                );
+              }
+
+              return Card(
+                child: ListTile(
+                  leading: CircleAvatar(child: Text('$index')),
+                  title: Text('列表项目 $index'),
+                  subtitle: const Text('用于测试平滑滚动'),
+                ),
+              );
+            },
+          ),
+        ),
       ),
     );
   }
