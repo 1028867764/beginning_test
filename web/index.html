@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
   <!--
     If you are serving your web app in a path other than the root, change the
@@ -14,6 +15,45 @@
     This is a placeholder for base href that will be replaced by the value of
     the `--base-href` argument provided to `flutter build`.
   -->
+  <style>
+    /* 加载界面 */
+    #loading {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: white;
+      z-index: 9999;
+    }
+
+    /* 圆形加载圈 */
+    .loader {
+      width: 200px;
+      height: 200px;
+      border: 20px solid #eeeeee;
+      border-top-color: #2196f3;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    /* 旋转动画 */
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* 加载提示文字 */
+    .loading-text {
+      margin-top: 15px;
+      color: #666666;
+      font-size: 60px;
+    }
+  </style>
+
+
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
@@ -27,11 +67,12 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="icon" type="image/png" href="favicon.png" />
 
   <title>beginning_test</title>
   <link rel="manifest" href="manifest.json">
 </head>
+
 <body>
   <!--
     You can customize the "flutter_bootstrap.js" script.
@@ -41,6 +82,22 @@
     For more details:
     * https://docs.flutter.dev/platform-integration/web/initialization
   -->
+  <!-- Flutter 启动前显示的加载界面 -->
+  <div id="loading">
+    <div class="loader"></div>
+    <div class="loading-text">正在加载中，请稍后...</div>
+  </div>
+
+  <!-- Flutter 首帧渲染完成后隐藏加载界面 -->
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      document.getElementById('loading').style.display = 'none';
+    });
+  </script>
+
+  <!-- 使用 Flutter 默认启动脚本 -->
   <script src="flutter_bootstrap.js" async></script>
+
 </body>
+
 </html>
